@@ -10,7 +10,7 @@
 #include "driver.h"
 #include "encoder.h"
 #include "current.h"
-
+#include "button.h"
 #ifndef PI
 #define PI 3.14159265358979
 #endif
@@ -118,4 +118,13 @@ class MT6835 : public EncoderBase
   };
   
   
-
+class Button : public OneButtonTiny
+{
+  public:
+    Button(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin);
+    unsigned long millis() override;    
+    uint8_t digitalRead(uint8_t pin) override;  
+  private:
+    GPIO_TypeDef *_GPIOx;
+    uint16_t _Pinx;
+};

@@ -1,6 +1,5 @@
 #include "foc.h"
-#include "log.h"
-#include "shell.h"
+
 
 
 FOCController :: FOCController(uint8_t pp, EncoderBase *encoder, DriverBase *driver, CurrentBase *current)
@@ -63,9 +62,9 @@ void FOCController :: init(void)
     _pidPos.setOutputBounds(-1000.0f, 1000.0f);
     _pidPos.setMaxIntegralCumulation(10.0f);  
 
-    _pidVel.setPID(0.0002f, 0.0002f, 0.0f);
+    _pidVel.setPID(0.001f, 0.0002f, 0.0f);
     _pidVel.setOutputBounds(-0.3f, 0.3f);
-    _pidVel.setMaxIntegralCumulation(500.0f);  
+    _pidVel.setMaxIntegralCumulation(800.0f);  
 
     setPhaseVoltage(0, 0.1,0);
     HAL_Delay(1000);
@@ -249,24 +248,27 @@ void  FOCController :: loop()
         break;
     case Mode::POSITION_VELOCITY:
 
-        tarVel =  arm_pid_f32(&_pidPosition,  _targetPosition - ang );
+        // tarVel =  arm_pid_f32(&_pidPosition,  _targetPosition - ang );
+        tarVel = _pidPos.tick(ang, _targetPosition);
         tarVel = tarVel > _targetVelovity ? _targetVelovity : tarVel;
         tarVel = tarVel < -_targetVelovity ? -_targetVelovity : tarVel;
-        tempIq =  arm_pid_f32(&_pidVelocity,  tarVel - vel );
 
-        tempIq = tempIq > _targetIq ? _targetIq : tempIq;
-        tempIq = tempIq < -_targetIq ? -_targetIq : tempIq;
+        // tempIq =  arm_pid_f32(&_pidVelocity,  tarVel - vel );
+        _uq =  _pidVel.tick(vel, tarVel);
 
-        clarkeTransformation(_current->getIa(),_current->getIb(),&alpha, &beta);
-        parkTransformation(alpha, beta, getElecAngle(), &_d, &_q);
+        // tempIq = tempIq > _targetIq ? _targetIq : tempIq;
+        // tempIq = tempIq < -_targetIq ? -_targetIq : tempIq;
 
-        _ud = PI_Update(&id_pi, (_targetId - _d), 0.001);
-        _uq = PI_Update(&iq_pi, (tempIq - _q), 0.001);
+        // clarkeTransformation(_current->getIa(),_current->getIb(),&alpha, &beta);
+        // parkTransformation(alpha, beta, getElecAngle(), &_d, &_q);
+
+        // _ud = PI_Update(&id_pi, (_targetId - _d), 0.001);
+        // _uq = PI_Update(&iq_pi, (tempIq - _q), 0.001);
 
         setPhaseVoltage(_uq, _ud, getElecAngle());
         break;
     case Mode::OPEN:
-
+  
         break;
     default:
         logError("Mode error: %d ",_mode);

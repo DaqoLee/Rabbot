@@ -1,5 +1,6 @@
 #include "stm32g4Board.h"
-
+#include "log.h"
+#include "shell.h"
 DRV8317 :: DRV8317()
 {
 
@@ -236,3 +237,53 @@ void Current::update(uint32_t frequency)
   
 }
 
+
+Button::Button(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin)
+{
+  _GPIOx = GPIOx;
+  _Pinx = GPIO_Pin;
+
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+// switch ((int)_GPIOx)
+// {
+// case (int)GPIOA:
+//   __HAL_RCC_GPIOA_CLK_ENABLE();
+//   break;
+// case (int)GPIOB:
+  __HAL_RCC_GPIOB_CLK_ENABLE();
+//   break;
+// case (int)GPIOC:
+//   __HAL_RCC_GPIOC_CLK_ENABLE();
+//   break;
+// case (int)GPIOD:
+//   __HAL_RCC_GPIOD_CLK_ENABLE();
+//   break;
+// case (int)GPIOE:
+//   __HAL_RCC_GPIOE_CLK_ENABLE();
+//   break;
+// case (int)GPIOF:
+//   __HAL_RCC_GPIOF_CLK_ENABLE();
+//   break;
+// case (int)GPIOG:
+//   __HAL_RCC_GPIOG_CLK_ENABLE();
+//   break;   
+// default:
+//   break;
+// }
+
+GPIO_InitStruct.Pin = _Pinx;
+GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+GPIO_InitStruct.Pull = GPIO_PULLUP;
+HAL_GPIO_Init(_GPIOx, &GPIO_InitStruct);
+}
+
+unsigned long  Button::millis() 
+{
+  return HAL_GetTick();
+}   
+
+uint8_t  Button::digitalRead(uint8_t pin)
+{
+  return HAL_GPIO_ReadPin(_GPIOx, _Pinx);
+} 

@@ -6,6 +6,8 @@
 #include <stdbool.h>
 #include "stm32g4Board.h"
 #include "PID.h"
+#include "log.h"
+#include "shell.h"
 //namespace foc
 //{
     
@@ -37,6 +39,7 @@ private:
     // arm_pid_instance_f32 _pidIq;
 
     Mode _mode = VELOCITY;
+;
     float _targetPosition = 100.0f;
     float _targetVelovity = 100.0f ;
 
