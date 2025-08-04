@@ -62,6 +62,7 @@ void FOCController :: init(void)
     _pidPos.setOutputBounds(-1000.0f, 1000.0f);
     _pidPos.setMaxIntegralCumulation(10.0f);  
 
+   // _pidVel.setPID(0.001f, 0.0002f, 0.0f);
     _pidVel.setPID(0.001f, 0.0002f, 0.0f);
     _pidVel.setOutputBounds(-0.3f, 0.3f);
     _pidVel.setMaxIntegralCumulation(800.0f);  
@@ -296,15 +297,15 @@ float temp_trans(uint16_t ADC_value)
 
 void  FOCController :: logLoop()
 {
-    float ia, ib, ic;
+    // float ia, ib, ic;
 
-    ia = _current->getIa();
-    ib = _current->getIb();
-    ic = _current->getIc();
+    // ia = _current->getIa();
+    // ib = _current->getIb();
+    // ic = _current->getIc();
 
     //  printf("%f %d\r\n",((float)ADCdata[0]/4096)*3.0*16,ADCdata[2]);
 
-    printf("d=: %f, %f, %f, %f, %f, %f \n",ia,ib,ic,temp_trans(ADCdata[1]),_uq, _encoder->getVelocity());
+    printf("d=: %f, %f, %f \n",_uq,_targetVelovity,_encoder->getVelocity());
 }
 
 template class PIDController<float>;

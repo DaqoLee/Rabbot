@@ -17,7 +17,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if (huart == &huart1)     //判断传过来的是不是句柄1的句柄
 	{
-    shellHandler(&shell, (char)dataRcvd);
+    // shellHandler(&shell, (char)dataRcvd);
     //printf("%c \n", dataRcvd);
 		HAL_UART_Receive_IT(&huart1 ,  (uint8_t*)&dataRcvd , 1);
 
@@ -46,12 +46,12 @@ Log uartLog = {
  */
 void userShellInit(void)
 {
-    HAL_UART_Receive_IT(&huart1 ,  (uint8_t*)&dataRcvd , 1);
+    // HAL_UART_Receive_IT(&huart1 ,  (uint8_t*)&dataRcvd , 1);
     shell.write = userShellWrite;
     //shell.read = userShellRead;
     //shell.lock = userShellLock;
    // shell.unlock = userShellUnlock;
-    shellInit(&shell, buffer, 512);
+    // shellInit(&shell, buffer, 512);
 
     logRegister(&uartLog, &shell);
 

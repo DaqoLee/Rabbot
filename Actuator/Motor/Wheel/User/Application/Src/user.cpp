@@ -35,7 +35,7 @@ void doubleClick()
 
   mode++;
   mode = mode > 2 ? 0 : mode;
-  logInfo("button test vel: %d\r\n",mode);
+  // logInfo("button test vel: %d\r\n",mode);
 
 } 
 
@@ -77,7 +77,7 @@ void setup(void)
   // S2.attachClick(clickS2);
   // S2.attachDoubleClick(doubleClick);
 
-  userShellInit();
+  // userShellInit();
 }
 
 
@@ -97,7 +97,7 @@ void UserLoop(void)
   // S1.tick();
   // S2.tick();
 
-  // motor.logLoop();
+  motor.logLoop();
   // motor.setTargetVelocity(120);
   // HAL_Delay(100);
   // motor.setTargetVelocity(-120);
@@ -129,18 +129,18 @@ void UserLoop(void)
   //   }
   // }
   
-   switch (CAN_ID)
-   {
-   case 1:
-    HSVtoRGB(0, 255, v, &r, &g, &b);
-    break;
-   case 2:
-    HSVtoRGB(120, 255, v, &r, &g, &b);
-    break;  
-   default:
-    break;
-   }
-    
+  //  switch (CAN_ID)
+  //  {
+  //  case 1:
+  //   HSVtoRGB(0, 255, v, &r, &g, &b);
+  //   break;
+  //  case 2:
+  //   HSVtoRGB(120, 255, v, &r, &g, &b);
+  //   break;  
+  //  default:
+  //   break;
+  //  }
+  HSVtoRGB(120, 255, v, &r, &g, &b);
   ws2812_set_RGB(r/2, g/2, b/2, 0);
   if (toggle == 0)
   {

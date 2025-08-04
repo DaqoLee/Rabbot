@@ -171,9 +171,9 @@ int main(void)
   // HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
 
   // 启用RX FIFO0中断
-  HAL_FDCAN_ActivateNotification(&hfdcan1, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);
-  // 启动FDCAN
-  HAL_FDCAN_Start(&hfdcan1);
+  // HAL_FDCAN_ActivateNotification(&hfdcan1, FDCAN_IT_RX_FIFO0_NEW_MESSAGE, 0);
+  // // 启动FDCAN
+  // HAL_FDCAN_Start(&hfdcan1);
 
   setup();
   HAL_TIM_Base_Start_IT(&htim2);
